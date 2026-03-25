@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="css.css">
+    <title>Sanrio Popular Products</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+            background-color: #fffaf7;
+        }
+        
+      
+        .head {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #fd9bca;  
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .main {
+            width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+          
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 80px;
+        }
+        
+        .logo {
+           
+            flex-shrink: 0;
+        }
+        
+        .logo img {
+            width: 140px;
+            display: block;
+        }
+        
+        .nav {
+            flex-shrink: 0;
+        }
+        
+        .nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+        
+        .nav ul li {
+            margin: 0 20px;
+        }
+        
+        
+        .nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            display: block;
+           
+            line-height: 1.2;
+            padding: 10px 0;
+            white-space: nowrap;
+        }
+        
+        .nav ul li a:hover {
+            opacity: 0.8;
+        }
+        
+        
+        .clear {
+            display: none;
+        }
+        
+      
+        .banner {
+            margin-top: 80px;  
+            background: linear-gradient(135deg, #ffe6ed 0%, #fff0f5 100%);
+            padding: 40px 0;
+        }
+        
+        .banner .main img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            display: block;
+        }
+        
+   
+        .kuai5 {
+            background: #ffffff;
+            padding: 60px 0 0;
+        }
+        
+        .title {
+            text-align: center;
+            font-size: 48px;
+            color: #fd9bca;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #fd9bca;
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        .content {
+            max-width: 1000px;
+            margin: 40px auto 0;
+            padding: 0 20px;
+        }
+        
+        .intro-text {
+            text-align: center;
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 50px;
+        }
+        
+        
+        .product-card {
+            background: #fffaf7;
+            border-radius: 28px;
+            padding: 35px;
+            margin-bottom: 45px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border: 1px solid #ffe0e8;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(253, 155, 202, 0.2);
+        }
+        
+        .product-card h3 {
+            font-size: 30px;
+            color: #fd9bca;
+            margin-bottom: 20px;
+            padding-left: 20px;
+            border-left: 6px solid #fd9bca;
+        }
+        
+        .product-img {
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .product-img img {
+            width: 300px;
+            height: auto;
+            border-radius: 24px;
+            background: white;
+            padding: 12px;
+            border: 1px solid #ffe0e8;
+        }
+        
+        .product-card p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.85;
+        }
+        
+        
+        .footer-wrapper {
+            background-color: #fd9bca;
+            margin-top: 60px;
+            padding: 40px 20px;
+            text-align: center;
+            color: #fff;
+            font-size: 15px;
+        }
+        
+       
+        @media (max-width: 768px) {
+            .main {
+                width: 95%;
+                flex-direction: column;
+                min-height: auto;
+                padding: 12px 20px;
+            }
+            
+            .logo {
+                margin-bottom: 10px;
+            }
+            
+            .logo img {
+                width: 100px;
+            }
+            
+            .nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav ul li {
+                margin: 5px 12px;
+            }
+            
+            .nav ul li a {
+                padding: 6px 0;
+                font-size: 14px;
+                white-space: nowrap;
+            }
+            
+            .head {
+                position: relative;
+            }
+            
+            .banner {
+                margin-top: 0;
+            }
+            
+            .title {
+                font-size: 36px;
+            }
+            
+            .product-card {
+                padding: 22px;
+            }
+            
+            .product-card h3 {
+                font-size: 24px;
+            }
+            
+            .product-img img {
+                width: 100%;
+                max-width: 260px;
+            }
+            
+            .footer-wrapper {
+                margin-top: 40px;
+                padding: 30px 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .nav ul li {
+                margin: 3px 8px;
+            }
+            
+            .nav ul li a {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="head">
+        <div class="main">
+            <div class="logo">
+                <img src="images/logo.png" alt="Sanrio Logo">
+            </div>
+            <div class="nav">
+                <ul>
+                    <li><a href="index.html">Home Page</a></li>
+                    <li><a href="about.html">Origins of Sanrio</a></li>
+                    <li><a href="tupian.html">Sanrio Characters</a></li>
+                    <li><a href="products.html">Popular Products</a></li>
+                    <li><a href="reasons.html">Why Sanrio is So Popular</a></li>
+                    <li><a href="lianxi.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="banner">
+        <div class="main">
+            <img src="images/popular products-food.jpg" alt="Sanrio Products Banner">
+        </div>
+    </div>
+
+    <div class="kuai5">
+        <div class="title">
+            Popular Products
+        </div>
+        <div class="content">
+            <div class="intro-text">
+                Sanrio offers a wide range of popular products that are loved by people all over the world.
+                These products are known for their cute designs and high quality.
+            </div>
+            
+            <div class="product-card">
+                <h3>🧸 Plush Toys</h3>
+                <div class="product-img">
+                    <img src="images/popular products-toys.jpeg" alt="Sanrio Plush Toys">
+                </div>
+                <p>
+                    Sanrio plush toys, such as Hello Kitty and My Melody, are soft, cute, and very popular among teenagers. 
+                    Made with high-quality materials, these plushies are perfect for cuddling, collecting, or decorating your room. 
+                    Each character comes in various sizes, from small keychain plush to large hug-sized companions.
+                </p>
+            </div>
+            
+            <div class="product-card">
+                <h3>✏️ Stationery</h3>
+                <div class="product-img">
+                    <img src="images/stationery.jpg" alt="Sanrio Stationery">
+                </div>
+                <p>
+                    Sanrio produces notebooks, pens, and school supplies with adorable character designs. 
+                    From Hello Kitty notebooks to Cinnamoroll pencil cases, these stationery items make studying more fun and enjoyable. 
+                    Perfect for students and office workers who love kawaii style.
+                </p>
+            </div>
+            
+            <div class="product-card">
+                <h3>👜 Accessories & Lifestyle</h3>
+                <div class="product-img">
+                    <img src="images/popular products-accessories.jpg" alt="Sanrio Accessories">
+                </div>
+                <p>
+                    Their accessories include bags, keychains, and phone cases, which are stylish and widely used. 
+                    Whether you're looking for a cute backpack for school or a elegant tote bag for work, Sanrio offers accessories 
+                    that combine fashion with the beloved character designs.
+                </p>
+            </div>
+            
+            <div class="product-card">
+                <h3>🏠 Home & Lifestyle Goods</h3>
+                <div class="product-img">
+                    <img src="images/popular products-home goods.jpeg" alt="Sanrio Home Goods">
+                </div>
+                <p>
+                    Sanrio also offers a variety of home and lifestyle goods, such as cups, pillows, and decorative items. 
+                    These products bring cuteness into everyday life and make homes more comfortable and enjoyable. 
+                    From cozy blankets to kitchenware, there's something for every room in your home.
+                </p>
+            </div>
+            
+            <div class="product-card">
+                <h3>🎁 Blind Boxes</h3>
+                <div class="product-img">
+                    <img src="images/popular products-blind boxes.jpg" alt="Sanrio Blind Boxes">
+                </div>
+                <p>
+                    Sanrio blind boxes are very popular among young people. 
+                    Each box contains a random character, which makes opening them exciting and fun. 
+                    Some rare or secret figures are harder to get, encouraging people to collect more. 
+                    It's a thrilling experience that combines the joy of surprise with the love of collecting Sanrio characters.
+                </p>
+            </div>
+        </div>
+        
+        <div class="footer-wrapper">
+            Sanrio 2026 | Email: official@sanrio.com
+        </div>
+    </div>
+</body>
+</html>

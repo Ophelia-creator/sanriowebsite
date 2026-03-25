@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="css.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Sanrio Characters | Meet Your Favorite Kawaii Friends</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffeef2 100%);
+            overflow-x: hidden;
+            padding-top: 80px;
+        }
+
+
+        .head {
+            height: 80px;
+            background-color: #fd9bca;
+            width: 100%;
+            top: 0;
+            z-index: 999;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .head.sticky {
+            position: fixed;
+            top: 0;
+            left: 0;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .main {
+            width: 1200px;
+            max-width: 90%;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .logo {
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 120px;
+            display: block;
+            transition: width 0.3s;
+        }
+
+        .nav {
+            flex-shrink: 0;
+        }
+
+        .nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 0;
+        }
+
+        .nav ul li {
+            margin: 0 15px;
+        }
+
+        .nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 15px;
+            display: block;
+            padding: 8px 0;
+            white-space: nowrap;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav ul li a:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+        }
+
+        .nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        .nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .clear {
+            clear: both;
+        }
+
+   
+        .banner {
+            background: linear-gradient(120deg, #ffe6ed 0%, #fff0f5 100%);
+            padding: 40px 0;
+            margin-bottom: 20px;
+        }
+
+        .banner .main {
+            display: block;
+        }
+
+        .banner .main img {
+            width: 100%;
+            height: auto;
+            border-radius: 28px;
+            display: block;
+            box-shadow: 0 12px 28px rgba(253, 155, 202, 0.2);
+            object-fit: cover;
+        }
+
+
+        .kuai2 {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .kuai2 .main {
+            width: 100%;
+            padding: 0;
+            display: block;
+        }
+
+        .kuai2 ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 35px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .kuai2 li {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid #ffe0e8;
+        }
+
+        .kuai2 li:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(253, 155, 202, 0.25);
+            border-color: #fd9bca;
+        }
+
+        .kuai2 li img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .kuai2 li:hover img {
+            transform: scale(1.05);
+        }
+
+        .kuai2 li p {
+            padding: 20px;
+            font-size: 20px;
+            font-weight: 600;
+            color: #fd9bca;
+            background: white;
+            margin: 0;
+            border-top: 2px solid #ffe0e8;
+            transition: all 0.3s;
+        }
+
+        .kuai2 li:hover p {
+            background: #fef0f5;
+            color: #fc7ab3;
+        }
+
+
+        .foot {
+            background-color: #fd9bca;
+            margin-top: 60px;
+            padding: 35px 20px;
+            text-align: center;
+            color: #fff;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        @media (min-width: 768px) and (max-width: 1024px) {
+            body {
+                padding-top: 70px;
+            }
+            
+            .head {
+                height: 70px;
+            }
+            
+            .logo img {
+                width: 100px;
+            }
+            
+            .nav ul li {
+                margin: 0 12px;
+            }
+            
+            .nav ul li a {
+                font-size: 14px;
+            }
+            
+            .kuai2 ul {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 25px;
+            }
+            
+            .kuai2 li img {
+                height: 240px;
+            }
+            
+            .kuai2 li p {
+                font-size: 18px;
+                padding: 16px;
+            }
+        }
+
+    
+        @media (min-width: 481px) and (max-width: 767px) {
+            body {
+                padding-top: 0;
+            }
+            
+            .head {
+                height: auto;
+                position: relative;
+            }
+            
+            .head.sticky {
+                position: relative;
+            }
+            
+            .main {
+                flex-direction: column;
+                padding: 15px 20px;
+            }
+            
+            .logo {
+                margin-bottom: 12px;
+            }
+            
+            .logo img {
+                width: 100px;
+            }
+            
+            .nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+            }
+            
+            .nav ul li {
+                margin: 0 8px;
+            }
+            
+            .nav ul li a {
+                font-size: 12px;
+                padding: 5px 0;
+                white-space: nowrap;
+            }
+            
+            .banner {
+                padding: 25px 0;
+            }
+            
+            .kuai2 {
+                margin: 35px auto;
+            }
+            
+            .kuai2 ul {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 25px;
+            }
+            
+            .kuai2 li img {
+                height: 220px;
+            }
+            
+            .kuai2 li p {
+                font-size: 16px;
+                padding: 14px;
+            }
+        }
+
+  
+        @media (max-width: 480px) {
+            body {
+                padding-top: 0;
+            }
+            
+            .head {
+                height: auto;
+                position: relative;
+            }
+            
+            .head.sticky {
+                position: relative;
+            }
+            
+            .main {
+                flex-direction: column;
+                padding: 12px 15px;
+            }
+            
+            .logo {
+                margin-bottom: 10px;
+            }
+            
+            .logo img {
+                width: 85px;
+            }
+            
+            .nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 6px;
+            }
+            
+            .nav ul li {
+                margin: 0 5px;
+            }
+            
+            .nav ul li a {
+                font-size: 10px;
+                padding: 4px 0;
+                white-space: nowrap;
+            }
+            
+            .banner {
+                padding: 20px 0;
+            }
+            
+            .kuai2 {
+                margin: 30px auto;
+                padding: 0 15px;
+            }
+            
+            .kuai2 ul {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .kuai2 li img {
+                height: 250px;
+            }
+            
+            .kuai2 li p {
+                font-size: 18px;
+                padding: 15px;
+            }
+            
+            .foot {
+                margin-top: 40px;
+                padding: 25px 15px;
+                font-size: 11px;
+            }
+        }
+
+     
+        @media (min-width: 1400px) {
+            .kuai2 {
+                max-width: 1300px;
+            }
+            
+            .kuai2 ul {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 40px;
+            }
+            
+            .kuai2 li img {
+                height: 320px;
+            }
+            
+            .kuai2 li p {
+                font-size: 22px;
+                padding: 24px;
+            }
+        }
+
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #ffe6ed;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #fd9bca;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #fc7ab3;
+        }
+
+
+        @media print {
+            body {
+                padding-top: 0;
+            }
+            
+            .head {
+                position: static;
+            }
+            
+            .nav {
+                display: none;
+            }
+            
+            .banner {
+                display: none;
+            }
+            
+            .kuai2 li {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+
+    
+        @media (hover: none) and (pointer: coarse) {
+            .kuai2 li:hover {
+                transform: none;
+            }
+            
+            .kuai2 li:hover img {
+                transform: none;
+            }
+            
+            .nav ul li a {
+                padding: 10px 0;
+            }
+        }
+
+      
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .kuai2 li {
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .kuai2 li:nth-child(1) { animation-delay: 0.1s; }
+        .kuai2 li:nth-child(2) { animation-delay: 0.2s; }
+        .kuai2 li:nth-child(3) { animation-delay: 0.3s; }
+        .kuai2 li:nth-child(4) { animation-delay: 0.4s; }
+        .kuai2 li:nth-child(5) { animation-delay: 0.5s; }
+        .kuai2 li:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+
+<body>
+    <div class="head">
+        <div class="main">
+            <div class="logo">
+                <img src="images/logo.png" alt="Sanrio Logo">
+            </div>
+            <div class="nav">
+                <ul>
+                    <li><a href="index.html">Home Page</a></li>
+                    <li><a href="about.html">Origins of Sanrio</a></li>
+                    <li><a href="tupian.html">Sanrio Characters</a></li>
+                    <li><a href="products.html">Popular Products</a></li>
+                    <li><a href="reasons.html">Why is Sanrio So Popular</a></li>
+                    <li><a href="lianxi.html">Contact Us</a></li>
+                </ul>
+                <div class="clear"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="banner">
+        <div class="main">
+            <img src="images/banner1.jpg" alt="Sanrio Characters Banner">
+        </div>
+    </div>
+
+    <div class="kuai2 kuai2-two">
+        <div class="main">
+            <ul>
+                <li>
+                    <img src="images/a1.jpg" alt="Hello Kitty">
+                    <p>Hello Kitty</p>
+                </li>
+                <li>
+                    <img src="images/a2.jpg" alt="Kuromi">
+                    <p>Kuromi</p>
+                </li>
+                <li>
+                    <img src="images/a3.jpg" alt="My Melody">
+                    <p>My Melody</p>
+                </li>
+                <li>
+                    <img src="images/a4.jpg" alt="Bad Badtz-maru">
+                    <p>Bad Badtz-maru</p>
+                </li>
+                <li>
+                    <img src="images/a5.jpg" alt="Keroppi">
+                    <p>Keroppi</p>
+                </li>
+                <li>
+                    <img src="images/a6.jpg" alt="Pompompurin">
+                    <p>Pompompurin</p>
+                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <div class="foot">
+        Sanrio 2026 | 💌 Email: official@sanrio.com | Meet the cutest characters! 🌸
+    </div>
+
+    <script>
+       
+        window.addEventListener("scroll", function() {
+            const header = document.querySelector(".head");
+            if (window.scrollY > 0 && window.innerWidth > 768) {
+                header.classList.add("sticky");
+            } else {
+                header.classList.remove("sticky");
+            }
+        });
+
+   
+        window.addEventListener("load", function() {
+            if (window.scrollY > 0 && window.innerWidth > 768) {
+                document.querySelector(".head").classList.add("sticky");
+            }
+            
+            
+            const cards = document.querySelectorAll('.kuai2 li');
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const characterName = this.querySelector('p').textContent;
+                    console.log(`Clicked on ${characterName}`);
+                    //
+                });
+            });
+        });
+
+        
+        window.addEventListener('resize', function() {
+            const header = document.querySelector('.head');
+            if (window.innerWidth > 768 && header.classList.contains('sticky')) {
+                document.body.style.paddingTop = header.offsetHeight + 'px';
+            } else if (window.innerWidth > 768) {
+                document.body.style.paddingTop = '80px';
+            } else {
+                document.body.style.paddingTop = '0';
+            }
+        });
+
+       
+        document.querySelectorAll('.kuai2 li img').forEach(img => {
+            img.addEventListener('error', function() {
+                this.src = 'https://placehold.co/400x400/fd9bca/white?text=Sanrio';
+                this.alt = 'Character image not available';
+            });
+        });
+    </script>
+</body>
+</html>

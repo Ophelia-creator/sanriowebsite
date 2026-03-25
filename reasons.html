@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta charset="utf-8">
+	<link rel="stylesheet" href="css.css">
+    <title>Why is Sanrio So Popular | The Secret Behind Kawaii Culture</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffeef2 100%);
+            overflow-x: hidden;
+            padding-top: 80px;
+        }
+
+       
+        .head {
+            height: 80px;
+            background-color: #fd9bca;
+            width: 100%;
+            top: 0;
+            z-index: 999;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .head.sticky {
+            position: fixed;
+            top: 0;
+            left: 0;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .main {
+            width: 1200px;
+            max-width: 90%;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .logo {
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 120px;
+            display: block;
+            transition: width 0.3s;
+        }
+
+        .nav {
+            flex-shrink: 0;
+        }
+
+        .nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 0;
+        }
+
+        .nav ul li {
+            margin: 0 15px;
+        }
+
+        .nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 15px;
+            display: block;
+            padding: 8px 0;
+            white-space: nowrap;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav ul li a:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+        }
+
+        .nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        .nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .clear {
+            clear: both;
+        }
+
+        
+        .banner {
+            background: linear-gradient(120deg, #ffe6ed 0%, #fff0f5 100%);
+            padding: 40px 0;
+            margin-bottom: 20px;
+        }
+
+        .banner .main {
+            display: block;
+        }
+
+        .banner .main img {
+            width: 100%;
+            height: auto;
+            border-radius: 28px;
+            display: block;
+            box-shadow: 0 12px 28px rgba(253, 155, 202, 0.2);
+            object-fit: cover;
+        }
+
+       
+        .kuai5 {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 48px;
+            color: #fd9bca;
+            margin-bottom: 40px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #fd9bca;
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        
+        .video-card {
+            margin: 40px 0;
+            background: linear-gradient(135deg, #fff9fb, #ffffff);
+            padding: 25px;
+            border-radius: 28px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            text-decoration: none;
+            display: block;
+            cursor: pointer;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(253, 155, 202, 0.2);
+        }
+
+        .video-thumbnail-container {
+            position: relative;
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .video-thumbnail-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 20px;
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .video-card:hover .play-overlay {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .play-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(253, 155, 202, 0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .video-card:hover .play-icon {
+            transform: scale(1.1);
+            background: #fd9bca;
+        }
+
+        .play-icon::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 22px solid white;
+            border-top: 13px solid transparent;
+            border-bottom: 13px solid transparent;
+            margin-left: 5px;
+        }
+
+        .video-info {
+            text-align: center;
+            margin-top: 18px;
+        }
+
+        .video-info h4 {
+            font-size: 20px;
+            color: #fd9bca;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .video-info p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        
+        .info-card {
+            margin: 50px 0;
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid #ffe0e8;
+            transition: all 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(253, 155, 202, 0.2);
+        }
+
+        .card-img {
+            width: 100%;
+            max-height: 320px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-info {
+            padding: 25px 30px;
+            background: white;
+        }
+
+        .event-date {
+            color: #fd9bca;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .card-info h4 {
+            font-size: 24px;
+            color: #fd9bca;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .card-info p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #4a4a4a;
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+
+        .stats-highlight {
+            background: linear-gradient(135deg, #fd9bca, #fc7ab3);
+            color: white;
+            padding: 18px;
+            border-radius: 20px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .content {
+            background: white;
+            border-radius: 32px;
+            padding: 40px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            border: 1px solid #ffe0e8;
+        }
+
+        .content p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #4a4a4a;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .content h3 {
+            font-size: 28px;
+            color: #fd9bca;
+            margin: 30px 0 15px 0;
+            padding-left: 20px;
+            border-left: 5px solid #fd9bca;
+            font-weight: 600;
+        }
+
+        .content h3:first-of-type {
+            margin-top: 0;
+        }
+
+        
+        .foot {
+            background-color: #fd9bca;
+            margin-top: 60px;
+            padding: 35px 20px;
+            text-align: center;
+            color: #fff;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+      
+        
+        @media (min-width: 768px) and (max-width: 1024px) {
+            body {
+                padding-top: 70px;
+            }
+            .head {
+                height: 70px;
+            }
+            .logo img {
+                width: 100px;
+            }
+            .nav ul li {
+                margin: 0 12px;
+            }
+            .nav ul li a {
+                font-size: 14px;
+            }
+            .title {
+                font-size: 42px;
+            }
+            .content {
+                padding: 30px;
+            }
+            .content h3 {
+                font-size: 24px;
+            }
+            .card-info {
+                padding: 20px 25px;
+            }
+            .card-info h4 {
+                font-size: 22px;
+            }
+            .card-img {
+                max-height: 280px;
+            }
+            .play-icon {
+                width: 60px;
+                height: 60px;
+            }
+            .play-icon::after {
+                border-left: 18px solid white;
+                border-top: 11px solid transparent;
+                border-bottom: 11px solid transparent;
+            }
+        }
+
+        @media (min-width: 481px) and (max-width: 767px) {
+            body {
+                padding-top: 0;
+            }
+            .head {
+                height: auto;
+                position: relative;
+            }
+            .head.sticky {
+                position: relative;
+            }
+            .main {
+                flex-direction: column;
+                padding: 15px 20px;
+            }
+            .logo {
+                margin-bottom: 12px;
+            }
+            .logo img {
+                width: 100px;
+            }
+            .nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+            }
+            .nav ul li {
+                margin: 0 8px;
+            }
+            .nav ul li a {
+                font-size: 12px;
+                padding: 5px 0;
+            }
+            .banner {
+                padding: 25px 0;
+            }
+            .kuai5 {
+                margin: 35px auto;
+            }
+            .title {
+                font-size: 36px;
+            }
+            .content {
+                padding: 25px;
+            }
+            .content h3 {
+                font-size: 22px;
+            }
+            .content p {
+                font-size: 14px;
+            }
+            .card-info {
+                padding: 18px 20px;
+            }
+            .card-info h4 {
+                font-size: 20px;
+            }
+            .card-info p {
+                font-size: 14px;
+            }
+            .card-img {
+                max-height: 240px;
+            }
+            .play-icon {
+                width: 55px;
+                height: 55px;
+            }
+            .play-icon::after {
+                border-left: 16px solid white;
+                border-top: 10px solid transparent;
+                border-bottom: 10px solid transparent;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding-top: 0;
+            }
+            .head {
+                height: auto;
+                position: relative;
+            }
+            .head.sticky {
+                position: relative;
+            }
+            .main {
+                flex-direction: column;
+                padding: 12px 15px;
+            }
+            .logo img {
+                width: 85px;
+            }
+            .nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 6px;
+            }
+            .nav ul li {
+                margin: 0 5px;
+            }
+            .nav ul li a {
+                font-size: 10px;
+                padding: 4px 0;
+            }
+            .banner {
+                padding: 20px 0;
+            }
+            .kuai5 {
+                margin: 30px auto;
+                padding: 0 15px;
+            }
+            .title {
+                font-size: 28px;
+            }
+            .content {
+                padding: 20px;
+            }
+            .content h3 {
+                font-size: 20px;
+                padding-left: 12px;
+            }
+            .content p {
+                font-size: 13px;
+            }
+            .card-info {
+                padding: 15px 18px;
+            }
+            .card-info h4 {
+                font-size: 18px;
+            }
+            .card-info p {
+                font-size: 13px;
+            }
+            .event-date {
+                font-size: 12px;
+            }
+            .card-img {
+                max-height: 200px;
+            }
+            .play-icon {
+                width: 45px;
+                height: 45px;
+            }
+            .play-icon::after {
+                border-left: 14px solid white;
+                border-top: 8px solid transparent;
+                border-bottom: 8px solid transparent;
+            }
+            .video-info h4 {
+                font-size: 16px;
+            }
+            .video-info p {
+                font-size: 12px;
+            }
+            .foot {
+                margin-top: 40px;
+                padding: 25px 15px;
+                font-size: 11px;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .kuai5 {
+                max-width: 1100px;
+            }
+            .title {
+                font-size: 54px;
+            }
+            .content h3 {
+                font-size: 30px;
+            }
+            .card-info h4 {
+                font-size: 26px;
+            }
+            .card-img {
+                max-height: 350px;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ffe6ed;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fd9bca;
+            border-radius: 4px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .content, .video-card, .info-card {
+            animation: fadeInUp 0.6s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="head">
+        <div class="main">
+            <div class="logo">
+                <img src="images/logo.png" alt="Sanrio Logo">
+            </div>
+            <div class="nav">
+                <ul>
+                    <li><a href="index.html">Home Page</a></li>
+                    <li><a href="about.html">Origins of Sanrio</a></li>
+                    <li><a href="tupian.html">Sanrio Characters</a></li>
+                    <li><a href="products.html">Popular Products</a></li>
+                    <li><a href="reasons.html">Why is Sanrio So Popular</a></li>
+                    <li><a href="lianxi.html">Contact Us</a></li>
+                </ul>
+                <div class="clear"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="banner">
+        <div class="main">
+            <img src="images/culture3.jpg" alt="Sanrio Happiness Banner">
+        </div>
+    </div>
+
+    <div class="kuai5">
+        <div class="title">Why is Sanrio So Popular?</div>
+
+    
+        <a href="https://www.youtube.com/watch?v=Q2j4hpCBpDo" target="_blank" class="video-card" style="text-decoration: none;">
+            <div class="video-thumbnail-container">
+                <img src="https://img.youtube.com/vi/Q2j4hpCBpDo/maxresdefault.jpg" alt="How Sanrio Took Over the World">
+                <div class="play-overlay">
+                    <div class="play-icon"></div>
+                </div>
+            </div>
+            <div class="video-info">
+                <h4>🎬 How Sanrio Took Over the World</h4>
+    
+            </div>
+        </a>
+
+        <div class="content">
+            <p>
+                Sanrio is one of the most popular brands in the world, known for its cute characters and unique style. 
+                There are several reasons why Sanrio has achieved such great success.
+            </p>
+
+            <h3>🎀 Cute Design</h3>
+            <p>
+                Sanrio characters, such as Hello Kitty, have simple and adorable designs. 
+                This makes them attractive to people of all ages, especially teenagers. 
+                The minimalist yet charming aesthetic appeals to both children and adults, creating universal appeal.
+            </p>
+
+            <h3>💖 Emotional Connection</h3>
+            <p>
+                Many people feel emotionally connected to Sanrio characters. 
+                These characters often represent friendship, kindness, and happiness. 
+                Each character has its own unique personality and story, allowing fans to form deep, personal bonds with their favorites.
+            </p>
+
+            <h3> 🏅 Strong Branding</h3>
+            <p>
+                Sanrio has built a strong brand image through consistent design and marketing strategies. 
+                Its characters are easily recognizable around the world. 
+                The company maintains high quality standards across all products, ensuring customer loyalty and trust.
+            </p>
+
+            <h3>🌍 Global Appeal</h3>
+            <p>
+                Sanrio products are sold worldwide, making the brand popular in many different countries. 
+                Its global presence has helped it become a cultural icon. 
+                From Tokyo to New York, Sanrio stores and collaborations bring joy to fans across all continents.
+            </p>
+        </div>
+
+        
+        <div class="info-card">
+            <img class="card-img" src="images/culture2.jpg" alt="Hello Kitty Tea Ceremony with Japan's Minister" onerror="this.src='https://placehold.co/800x500/fd9bca/white?text=Hello+Kitty+Tea+Ceremony'">
+            <div class="card-info">
+                <div class="event-date">📅 May 4, 2015</div>
+                <h4>🍵 Hello Kitty: A Tea Ceremony with Japan's Minister</h4>
+                <p>
+                    Hello Kitty joined the tea ritual as the Official Ambassador of the pavilion for Expo 2015 and a testimonial of Japanese Culture, alongside Japan's Minister of Agriculture Yoshimasa Hayashi and Chief Expo Commissioner Bruno Pasquino.
+                </p>
+                <p style="margin-top: 10px; color: #fd9bca; font-style: italic;">
+                    A beautiful moment where Japanese tradition meets modern pop culture icon.
+                </p>
+            </div>
+        </div>
+
+       
+        <div class="info-card">
+            <img class="card-img" src="images/culture.png" alt="Sanrio Characters Loved Worldwide" onerror="this.src='https://placehold.co/600x300/fd9bca/white?text=Sanrio+Global+Popularity'">
+            <div class="card-info">
+                <h4>🌸 Sanrio Characters Loved by All Ages Worldwide</h4>
+                <p>
+                    Sanrio characters have always had strong recognition in Europe, but in recent years, their popularity has also surged in the Middle East, India, and Oceania. According to the BrandTrends Group 2024 report, awareness of the Hello Kitty brand awareness equals, and sometimes even surpasses, that of her toughest competitors, making her one of the world's most beloved characters. Characters like Kuromi and My Melody have also seen significant growth in popularity, illustrating how Sanrio and Japan's "Kawaii" culture are being warmly embraced globally.
+                </p>
+                <div class="stats-highlight">
+                    📊 <strong>BrandTrends Group 2024 Report</strong><br>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="foot">
+        Sanrio 2026 | Email: official@sanrio.com
+    </div>
+
+    <script>
+   
+        window.addEventListener("scroll", function() {
+            const header = document.querySelector(".head");
+            if (window.scrollY > 0 && window.innerWidth > 768) {
+                header.classList.add("sticky");
+            } else {
+                header.classList.remove("sticky");
+            }
+        });
+
+        window.addEventListener("load", function() {
+            if (window.scrollY > 0 && window.innerWidth > 768) {
+                document.querySelector(".head").classList.add("sticky");
+            }
+            
+            
+            const images = document.querySelectorAll('.card-img');
+            images.forEach(img => {
+                img.addEventListener('error', function() {
+                    if (!this.src.includes('placehold')) {
+                        if (this.alt && this.alt.includes('Tea Ceremony')) {
+                            this.src = 'https://placehold.co/800x500/fd9bca/white?text=Hello+Kitty+Tea+Ceremony';
+                        } else {
+                            this.src = 'https://placehold.co/800x500/fd9bca/white?text=Sanrio';
+                        }
+                    }
+                });
+            });
+        });
+
+        window.addEventListener('resize', function() {
+            const header = document.querySelector('.head');
+            if (window.innerWidth > 768 && header.classList.contains('sticky')) {
+                document.body.style.paddingTop = header.offsetHeight + 'px';
+            } else if (window.innerWidth > 768) {
+                document.body.style.paddingTop = '80px';
+            } else {
+                document.body.style.paddingTop = '0';
+            }
+        });
+    </script>
+</body>
+</html>

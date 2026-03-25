@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>The Origin of Sanrio | History & Cultural Impact</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, 
+                #e9d5ff 0%,
+                #d9f0ff 33%,
+                #ffe0f0 66%,
+                #f5e6ff 100%
+            );
+            background-size: 300% 300%;
+            animation: gradientFlow 6s ease infinite;
+            overflow-x: hidden;
+            padding-top: 0;
+            position: relative;
+        }
+
+
+        @keyframes gradientFlow {
+            0% {
+                background-position: 0% 50%;
+            }
+            25% {
+                background-position: 50% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            75% {
+                background-position: 50% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+      
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 40%, rgba(233, 213, 255, 0.5) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 60%, rgba(217, 240, 255, 0.5) 0%, transparent 50%),
+                        radial-gradient(circle at 50% 80%, rgba(255, 224, 240, 0.5) 0%, transparent 50%);
+            background-size: 200% 200%;
+            animation: glowMove 8s ease infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes glowMove {
+            0% {
+                background-position: 0% 0%;
+            }
+            33% {
+                background-position: 100% 0%;
+            }
+            66% {
+                background-position: 50% 100%;
+            }
+            100% {
+                background-position: 0% 0%;
+            }
+        }
+
+       
+        .head, .hero-wrapper, .stretch, .foot {
+            position: relative;
+            z-index: 1;
+        }
+
+    
+        .head {
+            height: 80px;
+            background: linear-gradient(135deg, #d9c5f0 0%, #c2e0f5 50%, #fad1e8 100%);
+            background-size: 200% 200%;
+            animation: navGradient 4s ease infinite;
+            width: 100%;
+            top: 0;
+            z-index: 999;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        @keyframes navGradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .head.sticky {
+            position: fixed;
+            top: 0;
+            left: 0;
+            box-shadow: 0 4px 20px rgba(217, 197, 240, 0.3);
+            animation: slideDown 0.3s ease, navGradient 4s ease infinite;
+            background: linear-gradient(135deg, #d1b8ec 0%, #b8d9f2 50%, #f7c8e2 100%);
+            background-size: 200% 200%;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .main {
+            width: 1200px;
+            max-width: 90%;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .logo {
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 120px;
+            display: block;
+            transition: width 0.3s;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.05));
+        }
+
+        .nav {
+            flex-shrink: 0;
+        }
+
+        .nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 0;
+        }
+
+        .nav ul li {
+            margin: 0 15px;
+        }
+
+        .nav ul li a {
+            color: #9b6b9e;
+            text-decoration: none;
+            font-size: 15px;
+            display: block;
+            padding: 8px 0;
+            white-space: nowrap;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav ul li a:hover {
+            color: #d48fd0;
+            transform: translateY(-2px);
+        }
+
+        .nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #d48fd0;
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        .nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .clear {
+            clear: both;
+        }
+
+       
+        .hero-wrapper {
+            position: relative;
+            width: 100%;
+            height: 70vh;
+            min-height: 500px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            border-radius: 0 0 40px 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .hero figure {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120%;
+            margin: 0;
+            overflow: hidden;
+            will-change: transform;
+            transition: transform 0.05s linear;
+        }
+
+        .hero video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        .hero figcaption {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            z-index: 2;
+            background: linear-gradient(135deg, rgba(233, 213, 255, 0.4) 0%, rgba(217, 240, 255, 0.3) 50%, rgba(255, 224, 240, 0.4) 100%);
+            animation: captionBg 5s ease infinite;
+        }
+
+        @keyframes captionBg {
+            0% {
+                background: linear-gradient(135deg, rgba(233, 213, 255, 0.4) 0%, rgba(217, 240, 255, 0.3) 50%, rgba(255, 224, 240, 0.4) 100%);
+            }
+            33% {
+                background: linear-gradient(135deg, rgba(217, 240, 255, 0.4) 0%, rgba(255, 224, 240, 0.3) 50%, rgba(233, 213, 255, 0.4) 100%);
+            }
+            66% {
+                background: linear-gradient(135deg, rgba(255, 224, 240, 0.4) 0%, rgba(233, 213, 255, 0.3) 50%, rgba(217, 240, 255, 0.4) 100%);
+            }
+            100% {
+                background: linear-gradient(135deg, rgba(233, 213, 255, 0.4) 0%, rgba(217, 240, 255, 0.3) 50%, rgba(255, 224, 240, 0.4) 100%);
+            }
+        }
+
+        .hero figcaption h1 {
+            color: #7e5a7e;
+            font-size: 2.5rem;
+            font-weight: 600;
+            text-shadow: 0 2px 8px rgba(255,255,255,0.5);
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            animation: fadeInUp 0.8s ease, titlePulse 3s ease infinite;
+            background: rgba(255, 250, 255, 0.7);
+            backdrop-filter: blur(12px);
+            padding: 12px 28px;
+            border-radius: 50px;
+            display: inline-block;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        @keyframes titlePulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+        }
+
+        .hero-subtitle {
+            color: #8b6b8e;
+            font-size: 1rem;
+            margin-top: 10px;
+            text-shadow: 0 1px 4px rgba(255,255,255,0.3);
+            background: rgba(255, 250, 255, 0.6);
+            backdrop-filter: blur(8px);
+            padding: 6px 18px;
+            border-radius: 30px;
+            display: inline-block;
+            animation: fadeInUp 0.8s ease 0.2s both, subtitleGlow 3s ease infinite;
+            font-weight: 500;
+            letter-spacing: 1px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        @keyframes subtitleGlow {
+            0%, 100% {
+                box-shadow: 0 0 5px rgba(217, 197, 240, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 15px rgba(217, 197, 240, 0.6);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        
+        .stretch {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .stretch h1 {
+            text-align: center;
+            font-size: 48px;
+            background: linear-gradient(135deg, #b38fba 0%, #8fb9d4 50%, #e8b5ce 100%);
+            background-size: 200% 200%;
+            animation: textGradient 3s ease infinite;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        @keyframes textGradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .stretch h1::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #b38fba, #8fb9d4, #e8b5ce);
+            background-size: 200% 200%;
+            animation: lineGradient 3s ease infinite;
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        @keyframes lineGradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .content-text {
+            background: rgba(255, 252, 255, 0.85);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 45px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            transition: all 0.3s;
+        }
+
+        .content-text:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(179, 143, 186, 0.15);
+        }
+
+        .content-text p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #6b4e6e;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .content-text strong {
+            font-size: 20px;
+            display: block;
+            margin: 30px 0 15px 0;
+            background: linear-gradient(135deg, #b38fba, #8fb9d4, #e8b5ce);
+            background-size: 200% 200%;
+            animation: textGradient 3s ease infinite;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+
+        .image-container {
+            margin: 40px 0;
+            text-align: center;
+            background: rgba(255, 252, 255, 0.9);
+            backdrop-filter: blur(8px);
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0 8px 20px rgba(179, 143, 186, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transition: all 0.3s;
+            animation: containerPulse 3s ease infinite;
+        }
+
+        @keyframes containerPulse {
+            0%, 100% {
+                box-shadow: 0 8px 20px rgba(179, 143, 186, 0.1);
+            }
+            50% {
+                box-shadow: 0 12px 30px rgba(179, 143, 186, 0.25);
+            }
+        }
+
+        .image-container:hover {
+            transform: translateY(-5px);
+        }
+
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .image-container img:hover {
+            transform: scale(1.02);
+        }
+
+        .image-caption {
+            margin-top: 15px;
+            background: linear-gradient(135deg, #b38fba, #e8b5ce);
+            background-size: 200% 200%;
+            animation: textGradient 3s ease infinite;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 15px;
+            font-family: 'Palatino Linotype', 'Palatino', serif;
+            letter-spacing: 0.5px;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .foot {
+            background: linear-gradient(135deg, #d9c5f0 0%, #c2e0f5 50%, #fad1e8 100%);
+            background-size: 200% 200%;
+            animation: navGradient 4s ease infinite;
+            margin-top: 60px;
+            padding: 35px 20px;
+            text-align: center;
+            color: #9b6b9e;
+            font-size: 14px;
+            letter-spacing: 1px;
+            position: relative;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.03);
+        }
+
+    
+        @media (max-width: 768px) {
+            .hero-wrapper {
+                height: 55vh;
+                min-height: 400px;
+            }
+            .hero figcaption h1 {
+                font-size: 1.5rem;
+                padding: 8px 20px;
+            }
+            .hero-subtitle {
+                font-size: 0.75rem;
+                padding: 5px 14px;
+            }
+            .stretch h1 {
+                font-size: 40px;
+            }
+            .content-text {
+                padding: 25px;
+            }
+            .content-text p {
+                font-size: 14px;
+            }
+            .content-text strong {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-wrapper {
+                height: 50vh;
+                min-height: 350px;
+            }
+            .hero figcaption h1 {
+                font-size: 1.2rem;
+                padding: 6px 16px;
+                margin-bottom: 10px;
+            }
+            .hero-subtitle {
+                font-size: 0.7rem;
+                padding: 4px 12px;
+                margin-top: 5px;
+            }
+            .stretch h1 {
+                font-size: 28px;
+            }
+            .content-text {
+                padding: 20px;
+            }
+            .content-text p {
+                font-size: 13px;
+            }
+            .content-text strong {
+                font-size: 16px;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .head {
+                height: 70px;
+            }
+            .logo img {
+                width: 100px;
+            }
+            .stretch h1 {
+                font-size: 40px;
+            }
+        }
+
+        @media (min-width: 481px) and (max-width: 767px) {
+            .head {
+                height: auto;
+            }
+            .head.sticky {
+                position: relative;
+            }
+            .main {
+                flex-direction: column;
+                padding: 15px 20px;
+            }
+            .logo {
+                margin-bottom: 12px;
+            }
+            .logo img {
+                width: 100px;
+            }
+            .nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+            }
+            .nav ul li {
+                margin: 0 8px;
+            }
+            .nav ul li a {
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .head {
+                height: auto;
+            }
+            .main {
+                flex-direction: column;
+                padding: 12px 15px;
+            }
+            .logo img {
+                width: 85px;
+            }
+            .nav ul li a {
+                font-size: 10px;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5e6ff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #d9c5f0, #fad1e8);
+            border-radius: 4px;
+            animation: scrollbarGradient 3s ease infinite;
+        }
+
+        @keyframes scrollbarGradient {
+            0% {
+                background: linear-gradient(135deg, #d9c5f0, #fad1e8);
+            }
+            50% {
+                background: linear-gradient(135deg, #fad1e8, #d9c5f0);
+            }
+            100% {
+                background: linear-gradient(135deg, #d9c5f0, #fad1e8);
+            }
+        }
+
+        @media print {
+            .hero-wrapper {
+                display: none;
+            }
+            .content-text {
+                background: white;
+                backdrop-filter: none;
+                padding: 0;
+            }
+            body {
+                background: white;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="head">
+        <div class="main">
+            <div class="logo">
+                <img src="images/logo.png" alt="Sanrio Logo">
+            </div>
+            <div class="nav">
+                <ul>
+                    <li><a href="index.html">Home Page</a></li>
+                    <li><a href="about.html">Origins of Sanrio</a></li>
+                    <li><a href="tupian.html">Sanrio Characters</a></li>
+                    <li><a href="products.html">Popular Products</a></li>
+                    <li><a href="reasons.html">Why is Sanrio So Popular</a></li>
+                    <li><a href="lianxi.html">Contact Us</a></li>
+                </ul>
+                <div class="clear"></div>
+            </div>
+        </div>
+    </div>
+
+ 
+    <div class="hero-wrapper">
+        <div class="hero">
+            <figure id="parallaxFigure">
+                <video loop muted autoplay playsinline>
+                    <source src="images/Hello Kitty's Furry Tale Theater - DVD Trailer (Upscaled HD) (1987).mp4" type="video/mp4">
+            
+                </video>
+                <figcaption>
+                    <h1>Hello Kitty's Furry Tale Theater (1987)</h1>
+                    <div class="hero-subtitle">Discover the Heartwarming World of Hello Kitty & Friends</div>
+                </figcaption>
+            </figure>
+        </div>
+    </div>
+
+    <div class="stretch">
+        <h1>The Origin of Sanrio</h1>
+        <div class="content-text">
+            <p>In its early years, Sanrio mainly produced gifts and toys. What made the company unique was its use of cute animal characters in the design of these products. In its marketing, Sanrio also used creative promotional strategies, such as inviting large numbers of children to visit stores to open toys for free and encouraging them to reassemble the toys in creative ways. These strategies helped Sanrio gain recognition in Japan's children's market.</p>
+
+            <p><strong>Sanrio's Strong Promotion</strong></p>
+
+            <p>In 1974, Sanrio created Hello Kitty, who quickly became one of the most iconic characters in the world. Her simple and cute design made her attractive to people of all ages. As Hello Kitty gained popularity, she became the symbol of Sanrio and played an important role in the company's global success.</p>
+
+            <div class="image-container">
+                <img src="images/hellokitty1974.jpg" alt="Hello Kitty - The earliest images from 1980s and 1990s" width="600" style="max-width: 100%;">
+                <div class="image-caption">
+                    The earliest images of Hello Kitty in the 1980s and 1990s
+                </div>
+            </div>
+
+            <p>At the same time, Sanrio invested heavily in the promotion of animation-related merchandise. Various products featuring its characters—such as books, toys, clothing, and stationery—were widely produced. These products further increased the popularity of the characters. Through the sales of these items, Sanrio gradually grew into a large and influential company.</p>
+
+            <p>In addition to animation, Sanrio promoted its characters through a wide range of merchandise. Products such as stationery, toys, clothing, accessories, and school supplies featuring Sanrio characters became extremely popular among young consumers. These products not only generated revenue but also helped strengthen the recognition of Sanrio's characters.</p>
+
+            <p>Sanrio also focused on creating immersive brand experiences. Character-themed stores, events, and exhibitions allowed fans to interact with their favorite characters in real life. Through these promotional efforts, Sanrio successfully built a unique brand identity centered around cuteness and creativity, helping the company expand both in Japan and internationally.</p>
+
+            <p><strong>Sanrio's Cultural Influence</strong></p>
+
+            <p>Since the 1980s, Sanrio's animated characters have quickly become widely recognized. Using cartoon characters in various goods and services—including shopping bags, vending machines, and other everyday items—has become a distinctive feature of the company. This promotional style also contributed to the spread of what is often called "cute culture," which has had a growing influence in the entertainment market.</p>
+
+            <p>Today, Sanrio's cultural influence extends far beyond Japan and has gained worldwide recognition. Its cute characters can be seen not only in Japanese games but also in video games, animated films, and other forms of media around the world. Sanrio has also launched theme parks in Japan, such as Sanrio Puroland, and organizes various animation events, music festivals, and themed exhibitions, playing an important role in the global "kawaii" culture market.</p>
+        </div>
+    </div>
+
+    <div class="foot">
+        Sanrio 2026 | Email: official@sanrio.com
+    </div>
+
+    <script>
+        
+        function handleStickyHeader() {
+            const header = document.querySelector(".head");
+            if (!header) return;
+            if (window.scrollY > 0 && window.innerWidth > 768) {
+                header.classList.add("sticky");
+                document.body.style.paddingTop = header.offsetHeight + 'px';
+            } else {
+                header.classList.remove("sticky");
+                document.body.style.paddingTop = '0';
+            }
+        }
+        
+       
+        const parallaxFigure = document.getElementById('parallaxFigure');
+        let ticking = false;
+        
+        function updateParallax() {
+            if (!parallaxFigure) return;
+            const heroWrapper = document.querySelector('.hero-wrapper');
+            if (!heroWrapper) return;
+            
+            const scrollY = window.scrollY;
+            const sectionTop = heroWrapper.offsetTop;
+            const sectionHeight = heroWrapper.clientHeight;
+            const scrollRelative = scrollY - sectionTop;
+            
+            let translateY = 0;
+            if (scrollRelative >= -sectionHeight && scrollRelative <= sectionHeight) {
+                translateY = scrollRelative * 0.25;
+                const maxTranslate = sectionHeight * 0.2;
+                if (translateY > maxTranslate) translateY = maxTranslate;
+                if (translateY < -maxTranslate) translateY = -maxTranslate;
+            }
+            
+            parallaxFigure.style.transform = `translateY(${translateY}px)`;
+        }
+        
+        function requestUpdate() {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    updateParallax();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }
+        
+        window.addEventListener('scroll', () => {
+            handleStickyHeader();
+            requestUpdate();
+        });
+        
+        window.addEventListener('resize', () => {
+            updateParallax();
+            handleStickyHeader();
+        });
+        
+        window.addEventListener('load', () => {
+            updateParallax();
+            handleStickyHeader();
+            
+            const paragraphs = document.querySelectorAll('.content-text p');
+            paragraphs.forEach((p, index) => {
+                p.style.opacity = '0';
+                p.style.transform = 'translateY(20px)';
+                p.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                setTimeout(() => {
+                    p.style.opacity = '1';
+                    p.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
